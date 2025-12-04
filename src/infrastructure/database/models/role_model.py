@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 from sqlalchemy import Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from infrastructure.database.models import user_role_table 
+from infrastructure.database.models.user_role_model import user_role_table 
 from infrastructure.database.models.base import Base
 
 if TYPE_CHECKING:

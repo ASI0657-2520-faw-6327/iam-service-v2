@@ -8,7 +8,7 @@ class AssignRoleUseCase:
     def __init__(
         self,
         user_repository: UserRepositoryPort,
-        event_bus: EventBusPort 
+        event_bus: EventBusPort | None = None
     ) -> None:
 
         self.user_repository = user_repository
@@ -23,8 +23,9 @@ class AssignRoleUseCase:
         user.assign_role(command.role)
 
         self.user_repository.save(user)
-
-        self.event_bus.publish_many(user.pull_events())
+        
+        if self.event_bus is not None:
+            self.event_bus.publish_many(user.pull_events())
 
 
 

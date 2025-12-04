@@ -1,6 +1,6 @@
 from enum import Enum
 
 class Role(Enum):
-    DRIVER = 'driver'
-    STUDENT = 'student'
+    DRIVER = 'DRIVER'
+    STUDENT = 'STUDENT'
 

@@ -69,6 +69,8 @@ class User(AggregateRoot):
         )
 
         return user
+
+    
     
     def confirm_email(self, confirmation_code: str) -> None:
         if self.email_confirmed:

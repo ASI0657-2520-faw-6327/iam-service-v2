@@ -15,7 +15,7 @@ class RegisterUserUseCase:
         user_repository: UserRepositoryPort,
         password_hasher: PasswordHasherPort,
         email_sender: EmailSenderPort,
-        even_bus: EventBusPort
+        even_bus: EventBusPort | None = None
     ) -> None:
         self.user_repository = user_repository
         self.password_hasher = password_hasher
@@ -24,8 +24,9 @@ class RegisterUserUseCase:
 
     def execute(self, command: RegisterUserCommand) -> UserId:
         email_vo = EmailAddress(command.email)
-        
+
         existing = self.user_repository.get_by_email(email_vo)
+        
         if existing is not None:
             raise ValueError("Ya existe el usuario con ese email")
 
@@ -41,10 +42,14 @@ class RegisterUserUseCase:
             confirmation_code=confirmation_code
         )
 
+
         self.user_repository.save(user)
 
+
         events = user.pull_events()
-        self.even_bus.publish_many(events)
+        
+        if self.even_bus is not None:
+            self.even_bus.publish_many(events)
         
         self.email_sender.send_confirmation_email(
             to=email_vo,

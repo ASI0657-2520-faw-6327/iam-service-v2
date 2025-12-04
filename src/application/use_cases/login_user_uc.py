@@ -33,7 +33,7 @@ class LoginUseCase:
         if not user.email_confirmed:
             raise ValueError("Debes confirmar tu email antes de inciar sesion")
 
-        access_token = self.token_provider.create_access_token(user.user_id)
+        access_token = self.token_provider.create_access_token(user.user_id,roles=user.roles)
         refresh_token = self.token_provider.create_refresh_token(user.user_id)
 
         return LoginUserResponse(

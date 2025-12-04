@@ -1,11 +1,11 @@
 from typing import TYPE_CHECKING
 from sqlalchemy import Boolean, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from infrastructure.database.models import user_role_table
+from infrastructure.database.models.user_role_model import user_role_table
 from infrastructure.database.models.base import Base
 
 if TYPE_CHECKING:
-    from infrastructure.database.models import RoleModel
+    from infrastructure.database.models.role_model import RoleModel
 
 class UserModel(Base):
     __tablename__ = "users"
@@ -28,8 +28,5 @@ class UserModel(Base):
         back_populates="users",
         lazy="joined"
     )
-
-
-
     
 
