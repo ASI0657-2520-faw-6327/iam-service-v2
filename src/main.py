@@ -1,9 +1,20 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from infrastructure.database.session import init_db
 from interface.api.api import router as api_router
 
 app = FastAPI(title="IAM Service")
+
+origins = ["*"]  # Para desarrollo — permite todo
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],  # GET, POST, PUT, DELETE, OPTIONS...
+    allow_headers=["*"],  # Authorization, Content-Type, etc.
+)
 
 
 @app.on_event("startup")
