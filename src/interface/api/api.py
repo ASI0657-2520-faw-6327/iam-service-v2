@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, status
@@ -8,8 +7,8 @@ from sqlalchemy.orm import Session
 from application.commands.assign_role_cmd import AssignRoleCommand
 from application.use_cases.assign_role_uc import AssignRoleUseCase
 from domain.value_objects.role import Role
-from infrastructure.adapters.__pycache__.gmail_sender_adapter import GmailEmailSenderAdapter
-from infrastructure.database.session import SessionFactory 
+from infrastructure.adapters.gmail_sender_adapter import GmailEmailSenderAdapter
+from infrastructure.database.session import SessionFactory
 
 # Repositorio
 from infrastructure.database.adapters.user_repository_sql import UserRepositorySQL
@@ -53,6 +52,7 @@ router = APIRouter(prefix="/users", tags=["users"])
 # Pydantic models (requests/responses)
 # ==============================
 
+
 class RegisterUserRequest(BaseModel):
     email: EmailStr
     password: str
@@ -86,6 +86,7 @@ class LoginResponse(BaseModel):
 # Helpers para construir use cases
 # ==============================
 
+
 def build_register_user_use_case(session: Session) -> RegisterUserUseCase:
     user_repository: UserRepositoryPort = UserRepositorySQL(session=session)
     password_hasher: PasswordHasherPort = BcryptPasswordHasherAdapter()
@@ -94,7 +95,7 @@ def build_register_user_use_case(session: Session) -> RegisterUserUseCase:
     email_sender: EmailSenderPort = GmailEmailSenderAdapter(
         username="andersong.v3105@gmail.com",
         password="twvfououbywuyitg",
-        from_name="Nango Iam Service"
+        from_name="Nango Iam Service",
     )
 
     # Event bus real con RabbitMQ
@@ -108,7 +109,7 @@ def build_register_user_use_case(session: Session) -> RegisterUserUseCase:
     return RegisterUserUseCase(
         user_repository=user_repository,
         password_hasher=password_hasher,
-        email_sender=email_sender
+        email_sender=email_sender,
     )
 
 
@@ -122,10 +123,7 @@ def build_confirm_email_use_case(session: Session) -> ConfirmEmailUseCase:
         password="iam_password",
     )
 
-    return ConfirmEmailUseCase(
-        user_repository=user_repository
-    )
-
+    return ConfirmEmailUseCase(user_repository=user_repository)
 
 
 def build_login_use_case(session: Session) -> LoginUseCase:
@@ -161,7 +159,6 @@ JiO6ma3sYHmH59O2UiTa6lZ5Dhn1YgJC0ucUrlyjHk/CdR7C+xWSuuBZSUICcea8
 9SD/Wq0iD08ilvlhD8Ev8waR5oz8KqlJI7ft/Kpr2rYZgeeNprPJZHRDGNKbxk7I
 p0t7pdDjG/Mr1xE6A4FB6Qw=
 -----END PRIVATE KEY-----""",
-
         public_key="""-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnVuq6l54dUr7dOAq9MSs
 +KrUNJ+wtnQInZKcMUf7GpLB0zBUNOaOnalvUXyE5vPQvPEhehXCElv0ZN/cGUuX
@@ -170,9 +167,8 @@ AhdUmoLwp9kQ1MvbuIYqlhzt48Ob/CXLILOV2VStYyabUBZmW604XmxXs7DmKqXO
 nJ53gnKAidoWhwpMDT+9vQj6jKVJY/4AMkhXI30tDYqLinSqj4zlPfgMeN6fjnD6
 jVg6HbDPnbDWUXHyVlvpTBoEXE2jgzHBEOyTLbZ3LQq8nJ/99B4MZu0bhptsykiG
 pwIDAQAB
------END PUBLIC KEY-----"""
+-----END PUBLIC KEY-----""",
     )
-
 
     return LoginUseCase(
         user_repository=user_repository,
@@ -180,13 +176,11 @@ pwIDAQAB
         token_provider=token_provider,
     )
 
+
 def build_assign_role_use_case(session: Session) -> AssignRoleUseCase:
     user_repository: UserRepositoryPort = UserRepositorySQL(session=session)
 
-    return AssignRoleUseCase(
-        user_repository=user_repository
-    )
-
+    return AssignRoleUseCase(user_repository=user_repository)
 
 
 @router.post(
@@ -314,7 +308,7 @@ def assign_role(user_id: str, body: AssignRoleRequest) -> AssignRoleResponse:
 
         command = AssignRoleCommand(
             user_id=user_id,
-            role=Role(body.role), 
+            role=Role(body.role),
         )
 
         try:
