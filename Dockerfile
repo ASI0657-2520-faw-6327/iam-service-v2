@@ -1,5 +1,5 @@
 # Imagen oficial con Python 3.13 + uv
-FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim AS prod
 
 # Configuración básica
 ENV APP_DIR=/app \
