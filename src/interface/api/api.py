@@ -98,14 +98,6 @@ def build_register_user_use_case(session: Session) -> RegisterUserUseCase:
         from_name="Nango Iam Service",
     )
 
-    # Event bus real con RabbitMQ
-    event_bus: EventBusPort = RabbitMQEventBusAdapter(
-        host="localhost",
-        port=5672,
-        username="iam_user",
-        password="iam_password",
-    )
-
     return RegisterUserUseCase(
         user_repository=user_repository,
         password_hasher=password_hasher,
@@ -115,14 +107,6 @@ def build_register_user_use_case(session: Session) -> RegisterUserUseCase:
 
 def build_confirm_email_use_case(session: Session) -> ConfirmEmailUseCase:
     user_repository: UserRepositoryPort = UserRepositorySQL(session=session)
-
-    event_bus: EventBusPort = RabbitMQEventBusAdapter(
-        host="localhost",
-        port=5672,
-        username="iam_user",
-        password="iam_password",
-    )
-
     return ConfirmEmailUseCase(user_repository=user_repository)
 
 
