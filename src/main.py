@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from infrastructure.database.session import init_db
 from interface.api.api import router as api_router
+import os
 
 app = FastAPI(title="IAM Service")
 
@@ -24,6 +25,11 @@ def on_startup() -> None:
     Aquí inicializamos la base de datos (crear tablas en dev, etc.).
     """
     init_db()
+
+
+@app.get("/whoami")
+def whoami():
+    return {"instance": os.getenv("HOSTNAME", "unknown")}
 
 
 # Montamos las rutas de la capa interface
